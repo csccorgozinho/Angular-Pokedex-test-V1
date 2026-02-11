@@ -1,0 +1,89 @@
+<div class="pokedex-container">
+    
+    <header class="glass-header">
+        <h1>POKEDEX</h1>
+        <div class="header-actions">
+            <button routerLink="/profile" class="nav-btn">PERFIL</button>
+            <button routerLink="/favorites" class="nav-btn">FAVORITOS</button>
+            <button (click)="fazerLogout()" class="logout-btn">SAIR</button>
+        </div>
+    </header>
+
+    <!-- GRID -->
+    <div class="pokemon-grid">
+        <div *ngFor="let poke of pokemonList()" class="pokemon-card" (click)="abrirDetalhes(poke.name)">
+            
+            <!-- ESTRELA DE FAVORITO -->
+            <div class="favorite-star" 
+                 [class.active]="isFavorite(poke.url)"
+                 (click)="toggleFavorite($event, poke.url)">
+                 ★
+            </div>
+
+            <span class="poke-id">#{{ getPokemonId(poke.url) }}</span>
+            <img [src]="getPokemonImage(poke.url)" [alt]="poke.name">
+            <h3>{{ poke.name | uppercase }}</h3>
+            
+            <button class="details-btn">Detalhes</button>
+        </div>
+    </div>
+
+    <!-- PAGINAÇÃO -->
+    <div class="pagination-controls">
+        <button class="page-btn" (click)="paginaAnterior()" [disabled]="offset === 0">❮ Anterior</button>
+        <button class="page-btn" (click)="proximaPagina()">Próximo ❯</button>
+    </div>
+
+        <!-- MODAL NOVO (LAYOUT SPLIT) -->
+    <!-- 1. O Overlay controla se aparece ou não (*ngIf) -->
+    <div *ngIf="selectedPokemon()" class="modal-overlay" (click)="fecharDetalhes()">
+        
+        <!-- 2. O Content controla a inversão do lado (Ímpar/Par) -->
+        <div class="modal-content split-layout" 
+             [class.reverse-layout]="selectedPokemon()!.id % 2 !== 0"
+             (click)="$event.stopPropagation()">
+            
+            <button class="close-btn" (click)="fecharDetalhes()">X</button>
+
+            <!-- LADO DA FOTO -->
+            <div class="modal-left">
+                <img [src]="getBigImage(selectedPokemon())" class="big-image">
+            </div>
+
+            <!-- LADO DOS DADOS -->
+            <div class="modal-right">
+                
+                 <h2 class="modal-title">{{ selectedPokemon()?.name | uppercase }}</h2>
+                 
+                 <!-- Tipos -->
+                 <div class="types-container">
+                    <span *ngFor="let t of selectedPokemon()?.types" 
+                          class="type-badge"
+                          [style.background-color]="getTypeColor(t.type.name)">
+                        {{ t.type.name | uppercase }}
+                    </span>
+                 </div>
+
+                 <!-- Stats -->
+                 <div class="stats-box">
+                    <div *ngFor="let stat of selectedPokemon()?.stats" class="stat-row">
+                        <span class="stat-name">{{ stat.stat.name }}</span>
+                        <div class="stat-bar-bg">
+                            <div class="stat-bar-fill" [style.width.%]="stat.base_stat > 100 ? 100 : stat.base_stat"></div>
+                        </div>
+                        <span class="stat-value">{{ stat.base_stat }}</span>
+                    </div>
+                </div>
+
+                <!-- Audio -->
+                <div class="audio-container" *ngIf="selectedPokemon()?.cries?.latest">
+                    <button class="cry-btn" (click)="playCry(selectedPokemon()?.cries?.latest!)">
+                        🔊 Ouvir Grito
+                    </button>
+                </div>
+            </div> <!-- Fim modal-right -->
+
+    </div> <!-- Fim modal-content -->
+</div> <!-- Fim modal-overlay -->
+
+</div> 

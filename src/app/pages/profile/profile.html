@@ -1,0 +1,39 @@
+<div class="profile-container">
+
+    <!-- Navegação -->
+    <nav class="glass-nav">
+        <a routerLink="/pokedex">Pokedex</a>
+        <a routerLink="/favorites">Favoritos</a>
+        <a routerLink="/profile" class="active">Perfil</a>
+    </nav>
+
+    <!-- Card de Perfil -->
+    <div class="glass-card profile-card">
+        
+        <!-- Avatar (Letra Inicial) -->
+        <div class="avatar">
+            {{ authService.currentUser()?.name?.charAt(0) | uppercase }}
+        </div>
+
+        <h2>{{ authService.currentUser()?.name }}</h2>
+
+        <!-- Informações -->
+        <div class="info-group">
+            <div class="info-row">
+                <span class="info-label">E-mail</span>
+                <span class="info-value">{{ authService.currentUser()?.email }}</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Idade</span>
+                <span class="info-value">{{ authService.currentUser()?.age }} anos</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Pokémons Favoritos</span>
+                <span class="info-value">{{ authService.currentUser()?.favorites?.length || 0 }}</span>
+            </div>
+        </div>
+
+        <button class="logout-btn" (click)="fazerLogout()">SAIR DA CONTA</button>
+    </div>
+
+</div>

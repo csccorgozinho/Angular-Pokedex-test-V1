@@ -1,0 +1,13 @@
+<div class="glass-card">
+    <h2>Recuperar Senha</h2>
+    <p>Digite seu e-mail cadastrado</p>
+
+    <input type="email" placeholder="Seu e-mail" #emailInput>
+
+    <button (click)="handleRecovery(emailInput.value)">
+        RECUPERAR
+    </button>
+
+    <a routerLink="/login">Voltar para o Login</a>
+    <a routerLink="/signup">Criar uma nova conta</a>
+</div>

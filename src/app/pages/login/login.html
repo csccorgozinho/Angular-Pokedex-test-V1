@@ -1,0 +1,13 @@
+<div class="glass-card">
+    <h2>Login pokedex</h2>
+
+    <input type="email" placeholder="seu e e-mail" #emailInput>
+    <input type="password" placeholder="sua senha" #passwordInput>
+        <button (click)="handleLogin(emailInput.value, passwordInput.value)">
+            <!--texto do botão de login-->
+            ENTRAR
+
+        </button>
+    <a routerLink="/signup">Não tem conta? Crie uma aqui!</a>
+    <a routerLink="/recovery">Esqueci minha senha</a>
+</div>

@@ -1,0 +1,25 @@
+<div class="glass-container">
+    <div class="glass-card">
+        <h2>
+            <!--texto do título da página de cadastro-->
+            Crie sua conta
+        
+        </h2>
+        <p>
+            <!--texto de descrição da página de cadastro-->
+            Comece a sua jornada Pokémon!
+        </p>
+        <!-- Campos de Dados -->
+        <input type="text" placeholder="Nome do Treinador" #nameInput>
+        <input type="email" placeholder="seu E-mail" #emailInput>
+        <input type="password" placeholder="sua senha" #passwordInput>
+        <input type="number" placeholder="sua idade" #ageInput>
+        <!-- Botão que chama a função do .ts -->
+        <button (click)="handleSignup(nameInput.value, emailInput.value, passwordInput.value, ageInput.value)">
+            <!--texto do botão de cadastro-->
+            CADASTRAR
+        </button>
+        <!-- Link para voltar -->
+        <a routerLink="/login">Já tem conta? Faça login aqui!</a>
+    </div>
+</div>

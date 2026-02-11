@@ -1,0 +1,228 @@
+/* ... (Mantenha o css do container e header igual ao anterior) ... */
+.pokedex-container {
+    padding: 20px;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d); 
+}
+
+/* ... GRID E HEADER IGUAIS AO ANTERIOR ... */
+.pokemon-grid {
+    display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; padding-bottom: 80px;
+}
+.glass-header {
+    background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(10px);
+    padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; border-radius: 15px;
+    color: white; border: 1px solid rgba(255,255,255,0.3); margin-bottom: 30px;
+}
+
+.header-actions {
+    display: flex;
+    gap: 15px;
+}
+
+.nav-btn, .logout-btn {
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.4);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s;
+}
+
+.nav-btn:hover, .logout-btn:hover {
+    background: rgba(255,255,255,0.4);
+    transform: translateY(-2px);
+}
+
+.logout-btn {
+    background: rgba(255, 50, 50, 0.4); /* Leve tom vermelho para diferenciar o SAIR */
+}
+
+
+/* CARD COM ESTRELA */
+.pokemon-card {
+    width: 200px; height: 300px;
+    background: rgba(255, 255, 255, 0.15); backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 15px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 15px; position: relative; /* Para posicionar a estrela */
+    cursor: pointer; transition: transform 0.3s;
+}
+.pokemon-card:hover { transform: translateY(-5px); background: rgba(255, 255, 255, 0.25); }
+
+/* ESTRELA DE FAVORITO */
+.favorite-star {
+    position: absolute; top: 10px; right: 10px;
+    font-size: 24px; color: rgba(255, 255, 255, 0.5); /* Cinza apagado */
+    cursor: pointer; transition: color 0.2s, transform 0.2s;
+    z-index: 10;
+}
+.favorite-star:hover { transform: scale(1.2); }
+.favorite-star.active { color: #FFD700; /* Dourado aceso */ text-shadow: 0 0 5px #FFD700; }
+
+.poke-id { position: absolute; top: 10px; left: 10px; color: rgba(255,255,255,0.6); font-weight: bold; }
+.pokemon-card img { width: 120px; height: 120px; filter: drop-shadow(0 5px 5px rgba(0,0,0,0.5)); }
+.pokemon-card h3 { color: white; margin: 10px 0; }
+.details-btn { background: white; color: #333; border: none; padding: 5px 15px; border-radius: 20px; font-weight: bold; }
+
+/* MODAL SPLIT (NOVO LAYOUT) */
+.modal-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.85); z-index: 1000;
+    display: flex; justify-content: center; align-items: center;
+}
+
+.modal-content.split-layout {
+    background: #fff; width: 90%; max-width: 800px; height: auto; min-height: 400px;
+    border-radius: 25px; overflow: hidden; display: flex;
+    position: relative; animation: popIn 0.3s ease;
+}
+
+/* Lado Esquerdo (Fundo colorido suave + Imagem Grande) */
+.modal-left {
+    flex: 1; /* Ocupa metade */
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    display: flex; justify-content: center; align-items: center;
+    padding: 20px;
+}
+.big-image { width: 100%; max-width: 300px; filter: drop-shadow(0 10px 20px rgba(0,0,0,0.4)); animation: float 3s ease-in-out infinite; }
+
+/* Lado Direito (Informações) */
+.modal-right {
+    flex: 1; /* Ocupa a outra metade */
+    padding: 30px; display: flex; flex-direction: column;
+    justify-content: center; gap: 15px;
+}
+
+.modal-title { font-size: 2.5rem; margin: 0; color: #333; }
+
+/* --- RESPONSIVIDADE MOBILE (BASEADO NO WIREFRAME) --- */
+@media (max-width: 768px) {
+    
+    /* Ajuste do Container */
+    .pokedex-container {
+        padding: 10px;
+    }
+
+    /* Header Empilhado */
+    .glass-header {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+        padding: 20px 15px;
+    }
+
+    .header-actions {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .nav-btn, .logout-btn {
+        flex: 1;
+        min-width: 100px;
+        padding: 10px;
+    }
+
+    /* Grid vira Lista (Coluna Única) */
+    .pokemon-grid {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .pokemon-card {
+        width: 90%;          /* Ocupa quase toda largura (como no wireframe) */
+        max-width: 400px;    /* Limite para tablets */
+        height: auto;        /* Altura automática */
+        min-height: 250px;   /* Garante um tamanho bom */
+        aspect-ratio: unset; /* Remove restrições de proporção fixa */
+    }
+
+    .pokemon-card img {
+        width: 140px;
+        height: 140px;
+    }
+
+    /* Modal Mobile - Stack Vertical */
+    .modal-content.split-layout, 
+    .modal-content.split-layout.reverse-layout {
+        flex-direction: column !important; /* Força coluna mesmo nos ímpares */
+        width: 95%;
+        height: 90vh; /* Ocupa quase toda a altura */
+        border-radius: 15px;
+        overflow-y: auto; /* Rolagem interna */
+    }
+
+    .modal-left, .modal-right {
+        flex: none; /* Remove comportamento flex 1 */
+        width: 100%;
+        height: auto;
+    }
+
+    .modal-left {
+        padding: 30px;
+        background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(200,200,200,0.5) 100%);
+    }
+
+    .big-image {
+        max-width: 180px; /* Reduz a imagem no mobile */
+    }
+    
+    .modal-title {
+        font-size: 2rem;
+        text-align: center;
+    }
+}
+
+/* Tipos (Badges Coloridos) */
+.types-container { display: flex; gap: 10px; }
+.type-badge {
+    padding: 5px 15px; border-radius: 20px; color: white;
+    font-weight: bold; font-size: 0.9rem; text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+
+/* Stats Bars */
+.stats-box { width: 100%; background: #f9f9f9; padding: 15px; border-radius: 15px; }
+.stat-row { display: flex; align-items: center; margin-bottom: 8px; font-size: 0.9rem; }
+.stat-name { width: 80px; font-weight: bold; color: #555; text-transform: capitalize; }
+.stat-bar-bg { flex: 1; height: 8px; background: #ddd; border-radius: 4px; overflow: hidden; margin: 0 10px; }
+.stat-bar-fill { height: 100%; background: #4CAF50; border-radius: 4px; }
+.stat-value { width: 30px; text-align: right; }
+
+/* Botão Grito */
+.cry-btn {
+    width: 100%; padding: 15px; background: #333; color: white;
+    border: none; border-radius: 12px; font-size: 1.1rem; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    transition: background 0.2s;
+}
+.cry-btn:hover { background: #555; }
+.close-btn { position: absolute; top: 15px; right: 20px; background: transparent; border: none; font-size: 24px; cursor: pointer; color: #333; z-index: 20; }
+
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+@keyframes popIn { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+/* Responsivo para celular (ficar um em cima do outro) */
+@media (max-width: 700px) {
+    .modal-content.split-layout { flex-direction: column; height: 90vh; overflow-y: auto; }
+    .modal-left, .modal-right { flex: none; }
+    .modal-left { height: 250px; }
+    .big-image { max-width: 180px; }
+}
+
+.modal-content.reverse-layout {
+    flex-direction: row-reverse;
+}
+
+/* Ajuste para telas pequenas (Celular) */
+/* No celular sempre queremos Imagem em cima, dados em baixo */
+@media (max-width: 700px) {
+    .modal-content.split-layout,
+    .modal-content.reverse-layout {
+        flex-direction: column !important; /* Força coluna no celular */
+    }
+}
